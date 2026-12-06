@@ -1,4 +1,5 @@
 // 1929. Concatenation of Array — https://leetcode.com/problems/concatenation-of-array/description/
+// Time O(n), space O(n)
 public class Solution
 {
     public int[] GetConcatenation(int[] nums)
