@@ -1,44 +1,157 @@
-// 3105. Longest Strictly Increasing or Strictly Decreasing Subarray - https://leetcode.com/problems/longest-strictly-increasing-or-strictly-decreasing-subarray/description/
-// Time O(n), Space O(1)
-public class Solution
+using System;
+
+namespace BinarySearchTreeDemo
 {
-
-    public bool IsIncreasing(int nextNumber, int currentNumber) => nextNumber > currentNumber;
-
-    public bool IsDecreasing(int nextNumber, int currentNumber) => nextNumber < currentNumber;
-
-    public int GetMaxNumber(int incLength, int decLength)
+    public class BinarySearchTreeNode<T> where T : IComparable<T>
     {
-        return incLength > decLength ? incLength : decLength;
+        public T Value { get; set; }
+        public BinarySearchTreeNode<T> Left { get; set; }
+        public BinarySearchTreeNode<T> Right { get; set; }
+
+        public BinarySearchTreeNode(T value)
+        {
+            Value = value;
+            Left = null;
+            Right = null;
+        }
     }
 
-    public int LongestMonotonicSubarray(int[] nums)
+    public class BinarySearchTree<T> where T : IComparable<T>
     {
-        int maxLength = 1;
-        int inc = 1;
-        int dec = 1;
+        public BinarySearchTreeNode<T> Root { get; private set; }
 
-        for (int i = 0; i < nums.Length - 1; i++)
+        public BinarySearchTree()
         {
-            if (IsIncreasing(nums[i + 1], nums[i]))
+            Root = null;
+        }
+
+        public void Insert(T value)
+        {
+            Root = Insert(Root, value);
+        }
+
+        private BinarySearchTreeNode<T> Insert(BinarySearchTreeNode<T> node, T value)
+        {
+            if (node == null)
             {
-                inc++;
-                dec = 1;
-                maxLength = Math.Max(maxLength, GetMaxNumber(inc, dec));
+                return new BinarySearchTreeNode<T>(value);
             }
-            else if (IsDecreasing(nums[i + 1], nums[i]))
+            else if (value.CompareTo(node.Value) < 0)
             {
-                dec++;
-                inc = 1;
-                maxLength = Math.Max(maxLength, GetMaxNumber(inc, dec));
+                node.Left = Insert(node.Left, value);
             }
-            else
+            else if (value.CompareTo(node.Value) > 0)
             {
-                inc = 1;
-                dec = 1;
+                node.Right = Insert(node.Right, value);
+            }
+
+            return node;
+        }
+
+
+        public void InOrderTraversal()
+        {
+            InOrderTraversal(Root);
+            Console.WriteLine();
+        }
+
+        private void InOrderTraversal(BinarySearchTreeNode<T> node)
+        {
+            if (node != null)
+            {
+                InOrderTraversal(node.Left);
+                Console.Write(node.Value + " ");
+                InOrderTraversal(node.Right);
             }
         }
 
-        return maxLength;
+        public void PreOrderTraversal()
+        {
+            PreOrderTraversal(Root);
+            Console.WriteLine();
+        }
+
+        private void PreOrderTraversal(BinarySearchTreeNode<T> node)
+        {
+            if (node != null)
+            {
+                Console.Write(node.Value + " ");
+                PreOrderTraversal(node.Left);
+                PreOrderTraversal(node.Right);
+            }
+        }
+
+        public void PostOrderTraversal()
+        {
+            PostOrderTraversal(Root);
+            Console.WriteLine();
+        }
+
+        private void PostOrderTraversal(BinarySearchTreeNode<T> node)
+        {
+            if (node != null)
+            {
+                PostOrderTraversal(node.Left);
+                PostOrderTraversal(node.Right);
+                Console.Write(node.Value + " ");
+            }
+        }
+
+        // Print the tree visually
+        public void PrintTree()
+        {
+            PrintTree(Root, 0);
+        }
+
+
+        private void PrintTree(BinarySearchTreeNode<T> root, int space)
+        {
+            int COUNT = 10;  // Distance between levels
+            if (root == null)
+                return;
+
+            space += COUNT;
+            PrintTree(root.Right, space);
+
+            Console.WriteLine();
+            for (int i = COUNT; i < space; i++)
+                Console.Write(" ");
+            Console.WriteLine(root.Value);
+            PrintTree(root.Left, space);
+        }
+
+    }
+
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("\nInserting : 45, 15, 79, 90, 10, 55, 12, 20, 50\r\n");
+
+            var bst = new BinarySearchTree<int>();
+            bst.Insert(45);
+            bst.Insert(15);
+            bst.Insert(79);
+            bst.Insert(90);
+            bst.Insert(10);
+            bst.Insert(55);
+            bst.Insert(12);
+            bst.Insert(20);
+            bst.Insert(50);
+            bst.PrintTree();
+
+            Console.WriteLine("\nInOrder Traversal:");
+            bst.InOrderTraversal();
+
+            Console.WriteLine("\nPreOrder Traversal:");
+            bst.PreOrderTraversal();
+
+            Console.WriteLine("\nPostOrder Traversal:");
+            bst.PostOrderTraversal();
+
+            Console.ReadKey();
+
+        }
     }
 }
